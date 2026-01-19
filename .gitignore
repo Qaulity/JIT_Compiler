@@ -1,0 +1,9 @@
+/.claude
+/context
+CLAUDE.md
+/logs
+build.bat
+Makefile
+SETUP.md
+*.exe
+improvement.txt

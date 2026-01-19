@@ -1,0 +1,21 @@
+// =============================================================================
+// Test: Basic Loop Sum (Small)
+// =============================================================================
+// Purpose: Simple accumulator loop with 10 iterations.
+//          Tests loop with variable modification.
+//          Won't trigger JIT (only 10 iterations, threshold is 100).
+//
+// Expected Output:
+//   10  (sum of 1 added 10 times)
+//
+// Run:
+//   jit.exe file test_cases/test_loop2.toy
+// =============================================================================
+
+var sum = 0;
+var i = 0;
+while (i < 10) {
+    sum = sum + 1;
+    i = i + 1;
+}
+print sum;

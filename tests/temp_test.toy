@@ -1,0 +1,21 @@
+// =============================================================================
+// Test: Temporary Development Test
+// =============================================================================
+// Purpose: Quick test file used during development.
+//          500 iteration loop - triggers JIT compilation.
+//          Kept for regression testing.
+//
+// Expected Output:
+//   500
+//
+// Run:
+//   jit.exe file test_cases/temp_test.toy --jit
+// =============================================================================
+
+var sum = 0;
+var i = 0;
+while (i < 500) {
+    sum = sum + 1;
+    i = i + 1;
+}
+print sum;

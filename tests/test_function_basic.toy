@@ -1,0 +1,7 @@
+// Basic function test
+function add(a, b) {
+    return a + b;
+}
+
+print add(2, 3);  // Should print 5
+print add(10, 20);  // Should print 30

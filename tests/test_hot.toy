@@ -1,0 +1,23 @@
+// =============================================================================
+// Test: Hot Loop (JIT Trigger)
+// =============================================================================
+// Purpose: Loop with 500 iterations - enough to trigger JIT compilation.
+//          JIT threshold is 100 iterations, so this will compile to x86-64.
+//
+// Expected Output:
+//   500  (sum of 1 added 500 times)
+//
+// Run (will trigger JIT):
+//   jit.exe file test_cases/test_hot.toy --jit
+//
+// Expected JIT message:
+//   [JIT] Compiling hot loop at offset XX (executed 100 times)
+// =============================================================================
+
+var sum = 0;
+var i = 0;
+while (i < 500) {
+    sum = sum + 1;
+    i = i + 1;
+}
+print sum;

@@ -1,0 +1,30 @@
+// =============================================================================
+// Test: Memory and Correctness Stress Test
+// =============================================================================
+// Purpose: Stress test with nested loops to verify:
+//   1. No memory leaks during JIT compilation
+//   2. No memory corruption affecting computation
+//   3. Consistent results across multiple runs
+//
+// Expected Output:
+//   100000  (500 outer * 200 inner = 100,000 total iterations)
+//
+// Run multiple times to verify consistency:
+//   for i in 1 2 3 4 5; do jit.exe file test_cases/stress_test.toy --jit; done
+//
+// All runs should produce identical output (100000).
+// =============================================================================
+
+var total = 0;
+var outer = 0;
+
+while (outer < 500) {
+    var inner = 0;
+    while (inner < 200) {
+        total = total + 1;
+        inner = inner + 1;
+    }
+    outer = outer + 1;
+}
+
+print total;

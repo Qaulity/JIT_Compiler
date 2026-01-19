@@ -1,0 +1,10 @@
+// Factorial using recursion
+function factorial(n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+print factorial(5);   // Should print 120
+print factorial(10);  // Should print 3628800

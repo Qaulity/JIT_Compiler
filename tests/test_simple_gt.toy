@@ -1,0 +1,26 @@
+// =============================================================================
+// Test: Simple Greater-Than Operator
+// =============================================================================
+// Purpose: Test OP_GT comparison operator in isolation within a JIT-compiled
+//          loop. This is a focused test for the greater-than comparison.
+//
+// Expected Output:
+//   99  (values 201-299 are greater than 200, that's 99 values)
+//
+// Run with:    jit.exe file test_cases/test_simple_gt.toy --jit
+// Compare to:  jit.exe file test_cases/test_simple_gt.toy
+// =============================================================================
+
+var gt_count = 0;
+var n = 0;
+
+while (n < 300) {
+    // Count how many values are greater than 200
+    // n=201, 202, ..., 299 -> 99 values
+    if (n > 200) {
+        gt_count = gt_count + 1;
+    }
+    n = n + 1;
+}
+
+print gt_count;

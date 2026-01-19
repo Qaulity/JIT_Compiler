@@ -1,0 +1,11 @@
+// Calculate factorial of 10
+var n = 10;
+var result = 1;
+var i = 1;
+
+while (i <= n) {
+    result = result * i;
+    i = i + 1;
+}
+
+print result;

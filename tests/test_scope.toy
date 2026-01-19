@@ -1,0 +1,36 @@
+// Test variable scoping
+
+var x = 10;
+print x;        // 10
+
+{
+    var x = 20;     // New x in inner scope
+    print x;        // 20
+
+    {
+        var x = 30; // Another new x
+        print x;    // 30
+    }
+
+    print x;        // 20 (inner x)
+}
+
+print x;            // 10 (outer x)
+
+// Scope in loops
+var sum = 0;
+var i = 0;
+while (i < 3) {
+    var temp = i * 10;
+    sum = sum + temp;
+    i = i + 1;
+}
+print sum;          // 0 + 10 + 20 = 30
+
+// Scope in conditionals
+var result = 0;
+if (1 == 1) {
+    var inner = 100;
+    result = inner;
+}
+print result;       // 100

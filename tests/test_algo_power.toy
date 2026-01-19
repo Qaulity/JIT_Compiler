@@ -1,0 +1,35 @@
+// Power function (exponentiation)
+function power(base, exp) {
+    if (exp == 0) {
+        return 1;
+    }
+    var result = 1;
+    var i = 0;
+    while (i < exp) {
+        result = result * base;
+        i = i + 1;
+    }
+    return result;
+}
+
+print power(2, 0);      // 1
+print power(2, 1);      // 2
+print power(2, 10);     // 1024
+print power(3, 4);      // 81
+print power(5, 3);      // 125
+
+// Fast power (binary exponentiation)
+function fast_power(base, exp) {
+    var result = 1;
+    while (exp > 0) {
+        if (exp % 2 == 1) {
+            result = result * base;
+        }
+        base = base * base;
+        exp = exp / 2;
+    }
+    return result;
+}
+
+print fast_power(2, 10);    // 1024
+print fast_power(3, 5);     // 243

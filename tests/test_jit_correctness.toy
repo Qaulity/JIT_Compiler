@@ -1,0 +1,55 @@
+// =============================================================================
+// Test: JIT Correctness - Basic Operations
+// =============================================================================
+// Purpose: Verify that JIT-compiled code produces identical results to the
+//          interpreter for basic arithmetic operations (add, sub, mul).
+//
+// Expected Output:
+//   1000      (sum of 1s, 1000 iterations)
+//   9500      (10000 - 500 subtractions)
+//   479001600 (12! = factorial of 12)
+//   39800     (sum of 0..199 * 2)
+//
+// Run with:    jit.exe file test_cases/test_jit_correctness.toy --jit
+// Compare to:  jit.exe file test_cases/test_jit_correctness.toy
+// =============================================================================
+
+// Test 1: Basic addition in JIT loop
+// Adds 1 to sum, 1000 times. Tests OP_ADD in JIT.
+var sum = 0;
+var i = 0;
+while (i < 1000) {
+    sum = sum + 1;
+    i = i + 1;
+}
+print sum;
+
+// Test 2: Subtraction in JIT loop
+// Subtracts 1 from 10000, 500 times. Tests OP_SUB in JIT.
+var sub = 10000;
+var j = 0;
+while (j < 500) {
+    sub = sub - 1;
+    j = j + 1;
+}
+print sub;
+
+// Test 3: Multiplication in JIT loop
+// Computes 12! (factorial). Tests OP_MUL in JIT.
+var prod = 1;
+var k = 1;
+while (k <= 12) {
+    prod = prod * k;
+    k = k + 1;
+}
+print prod;
+
+// Test 4: Complex arithmetic in JIT loop
+// sum(i*2) for i=0..199 = 2*(0+1+2+...+199) = 2*(199*200/2) = 39800
+var result = 0;
+var m = 0;
+while (m < 200) {
+    result = result + m * 2;
+    m = m + 1;
+}
+print result;

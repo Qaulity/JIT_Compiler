@@ -1,0 +1,15 @@
+// =============================================================================
+// Test: Simplest Possible Program
+// =============================================================================
+// Purpose: Minimal test - variable declaration and print.
+//          Tests basic compilation without loops or conditionals.
+//
+// Expected Output:
+//   5
+//
+// Run:
+//   jit.exe file test_cases/test_simple.toy
+// =============================================================================
+
+var x = 5;
+print x;

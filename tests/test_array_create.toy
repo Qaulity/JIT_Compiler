@@ -1,0 +1,5 @@
+// Test array creation and access
+var arr = [10, 20, 30];
+print arr[0];  // Should print 10
+print arr[1];  // Should print 20
+print arr[2];  // Should print 30

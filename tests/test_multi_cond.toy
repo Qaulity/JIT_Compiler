@@ -1,0 +1,35 @@
+// =============================================================================
+// Test: Multiple Conditions (LT and GT only)
+// =============================================================================
+// Purpose: Test multiple conditional statements in a JIT loop using only
+//          OP_LT and OP_GT (no OP_EQ). Useful for isolating issues with
+//          specific comparison operators.
+//
+// Expected Output:
+//   100  (lt_count: values 0-99 are less than 100)
+//   99   (gt_count: values 201-299 are greater than 200)
+//
+// Run with:    jit.exe file test_cases/test_multi_cond.toy --jit
+// Compare to:  jit.exe file test_cases/test_multi_cond.toy
+// =============================================================================
+
+var lt_count = 0;
+var gt_count = 0;
+var n = 0;
+
+while (n < 300) {
+    // Test OP_LT: count values less than 100
+    if (n < 100) {
+        lt_count = lt_count + 1;
+    }
+
+    // Test OP_GT: count values greater than 200
+    if (n > 200) {
+        gt_count = gt_count + 1;
+    }
+
+    n = n + 1;
+}
+
+print lt_count;
+print gt_count;

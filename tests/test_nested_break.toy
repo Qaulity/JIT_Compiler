@@ -1,0 +1,16 @@
+// Test break from inner loop only
+var outer = 0;
+var inner_count = 0;
+while (outer < 3) {
+    var inner = 0;
+    while (inner < 5) {
+        if (inner == 2) {
+            break;
+        }
+        inner = inner + 1;
+        inner_count = inner_count + 1;
+    }
+    outer = outer + 1;
+}
+print outer;       // Should print 3
+print inner_count; // Should print 6 (2+2+2)

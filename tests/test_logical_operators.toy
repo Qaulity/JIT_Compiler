@@ -1,0 +1,49 @@
+// Test logical AND (&&) and OR (||)
+
+var t = 1;  // true
+var f = 0;  // false
+
+// AND tests
+var r1 = 0;
+if (t && t) { r1 = 1; }
+print r1;   // 1
+
+var r2 = 0;
+if (t && f) { r2 = 1; }
+print r2;   // 0
+
+var r3 = 0;
+if (f && t) { r3 = 1; }
+print r3;   // 0
+
+var r4 = 0;
+if (f && f) { r4 = 1; }
+print r4;   // 0
+
+// OR tests
+var r5 = 0;
+if (t || t) { r5 = 1; }
+print r5;   // 1
+
+var r6 = 0;
+if (t || f) { r6 = 1; }
+print r6;   // 1
+
+var r7 = 0;
+if (f || t) { r7 = 1; }
+print r7;   // 1
+
+var r8 = 0;
+if (f || f) { r8 = 1; }
+print r8;   // 0
+
+// Combined
+var a = 5;
+var b = 10;
+var r9 = 0;
+if (a < b && b > 0) { r9 = 1; }
+print r9;   // 1
+
+var r10 = 0;
+if (a > b || a == 5) { r10 = 1; }
+print r10;  // 1

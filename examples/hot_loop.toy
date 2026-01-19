@@ -1,0 +1,11 @@
+// Hot loop that will trigger JIT compilation
+// This loop executes 10000 times, triggering JIT after 100 iterations
+var sum = 0;
+var i = 0;
+
+while (i < 10000) {
+    sum = sum + i;
+    i = i + 1;
+}
+
+print sum;

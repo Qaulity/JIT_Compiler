@@ -1,0 +1,43 @@
+// Functions calling other functions
+
+function add(a, b) {
+    return a + b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function add_then_multiply(a, b, c) {
+    var sum = add(a, b);
+    return multiply(sum, c);
+}
+
+print add_then_multiply(2, 3, 4);   // (2+3)*4 = 20
+
+function square(x) {
+    return multiply(x, x);
+}
+
+function sum_of_squares(a, b) {
+    return add(square(a), square(b));
+}
+
+print sum_of_squares(3, 4);         // 9 + 16 = 25
+
+// Chain of function calls
+function double(x) {
+    return add(x, x);
+}
+
+function quadruple(x) {
+    return double(double(x));
+}
+
+print quadruple(5);                 // 20
+
+function octuple(x) {
+    return double(quadruple(x));
+}
+
+print octuple(3);                   // 24

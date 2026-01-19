@@ -1,0 +1,42 @@
+// Complex control flow combinations
+
+// For loop with continue and break
+var sum = 0;
+for (var i = 0; i < 20; i++) {
+    if (i % 2 == 0) {
+        continue;   // Skip even numbers
+    }
+    if (i > 15) {
+        break;      // Stop after 15
+    }
+    sum = sum + i;  // Sum odd numbers 1,3,5,7,9,11,13,15
+}
+print sum;          // 64
+
+// Nested loops with multiple exits
+var result = 0;
+var found = 0;
+for (var x = 1; x <= 10; x++) {
+    for (var y = 1; y <= 10; y++) {
+        if (x * y == 35) {
+            result = x + y;
+            found = 1;
+            break;
+        }
+    }
+    if (found == 1) {
+        break;
+    }
+}
+print result;       // 12 (5+7)
+
+// While with nested for
+var total = 0;
+var n = 1;
+while (n <= 3) {
+    for (var j = 1; j <= n; j++) {
+        total = total + j;
+    }
+    n = n + 1;
+}
+print total;        // 1 + (1+2) + (1+2+3) = 10

@@ -1,0 +1,13 @@
+// Test compound assignment operators
+var x = 10;
+x += 5;
+print x;  // Should print 15
+
+x -= 3;
+print x;  // Should print 12
+
+x *= 2;
+print x;  // Should print 24
+
+x /= 4;
+print x;  // Should print 6

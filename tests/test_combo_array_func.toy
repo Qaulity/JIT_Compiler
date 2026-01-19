@@ -1,0 +1,44 @@
+// Combine arrays and functions
+
+function array_sum(arr, len) {
+    var sum = 0;
+    var i = 0;
+    while (i < len) {
+        sum = sum + arr[i];
+        i = i + 1;
+    }
+    return sum;
+}
+
+function array_max(arr, len) {
+    var max = arr[0];
+    var i = 1;
+    while (i < len) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+        i = i + 1;
+    }
+    return max;
+}
+
+function array_min(arr, len) {
+    var min = arr[0];
+    var i = 1;
+    while (i < len) {
+        if (arr[i] < min) {
+            min = arr[i];
+        }
+        i = i + 1;
+    }
+    return min;
+}
+
+var data = [10, 25, 5, 30, 15, 20];
+print array_sum(data, 6);   // 105
+print array_max(data, 6);   // 30
+print array_min(data, 6);   // 5
+
+// Average (integer division)
+var avg = array_sum(data, 6) / 6;
+print avg;                  // 17

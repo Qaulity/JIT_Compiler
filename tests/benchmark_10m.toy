@@ -1,0 +1,28 @@
+// =============================================================================
+// Benchmark: 10 Million Iterations
+// =============================================================================
+// Purpose: Performance benchmark comparing interpreter vs JIT execution.
+//          Calculates sum of 0 to 9,999,999.
+//
+// Expected Output:
+//   49999995000000  (sum = n*(n-1)/2 where n=10000000)
+//
+// Expected Performance (approximate):
+//   Interpreter: ~0.382 seconds
+//   JIT:         ~0.049 seconds
+//   Speedup:     ~7.8x
+//
+// Run benchmark:
+//   Interpreter: jit.exe file test_cases/benchmark_10m.toy
+//   JIT:         jit.exe file test_cases/benchmark_10m.toy --jit
+// =============================================================================
+
+var sum = 0;
+var i = 0;
+
+while (i < 10000000) {
+    sum = sum + i;
+    i = i + 1;
+}
+
+print sum;

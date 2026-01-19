@@ -1,0 +1,43 @@
+// Test all operators together
+
+var a = 10;
+var b = 3;
+
+// Arithmetic
+print a + b;    // 13
+print a - b;    // 7
+print a * b;    // 30
+print a / b;    // 3
+print a % b;    // 1
+
+// Comparisons
+var c = 0;
+if (a > b) { c = c + 1; }
+if (a >= b) { c = c + 1; }
+if (b < a) { c = c + 1; }
+if (b <= a) { c = c + 1; }
+if (a != b) { c = c + 1; }
+if (a == 10) { c = c + 1; }
+print c;        // 6
+
+// Compound assignments
+var x = 5;
+x += 3;
+print x;        // 8
+x -= 2;
+print x;        // 6
+x *= 4;
+print x;        // 24
+x /= 3;
+print x;        // 8
+
+// Increment/decrement
+var y = 0;
+++y;
+print y;        // 1
+y++;
+print y;        // 2
+--y;
+print y;        // 1
+y--;
+print y;        // 0

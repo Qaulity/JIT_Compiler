@@ -1,0 +1,13 @@
+// Calculate the first 15 Fibonacci numbers
+var a = 0;
+var b = 1;
+var n = 15;
+var i = 0;
+
+while (i < n) {
+    print a;
+    var temp = a + b;
+    a = b;
+    b = temp;
+    i = i + 1;
+}

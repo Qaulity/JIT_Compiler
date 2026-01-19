@@ -1,0 +1,44 @@
+// Advanced array operations
+
+// Find max in array
+var arr = [3, 7, 2, 9, 1, 5, 8, 4, 6];
+var max = arr[0];
+var i = 1;
+while (i < 9) {
+    if (arr[i] > max) {
+        max = arr[i];
+    }
+    i = i + 1;
+}
+print max;              // 9
+
+// Find min
+var min = arr[0];
+i = 1;
+while (i < 9) {
+    if (arr[i] < min) {
+        min = arr[i];
+    }
+    i = i + 1;
+}
+print min;              // 1
+
+// Sum array
+var sum = 0;
+i = 0;
+while (i < 9) {
+    sum = sum + arr[i];
+    i = i + 1;
+}
+print sum;              // 45
+
+// Count elements greater than 5
+var count = 0;
+i = 0;
+while (i < 9) {
+    if (arr[i] > 5) {
+        count = count + 1;
+    }
+    i = i + 1;
+}
+print count;            // 4 (7, 9, 8, 6)

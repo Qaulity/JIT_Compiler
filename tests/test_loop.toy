@@ -1,0 +1,23 @@
+// =============================================================================
+// Test: Basic Loop with Print
+// =============================================================================
+// Purpose: Simple loop that prints each iteration value.
+//          Tests loop execution and print within loop body.
+//          Only 5 iterations - won't trigger JIT (threshold is 100).
+//
+// Expected Output:
+//   0
+//   1
+//   2
+//   3
+//   4
+//
+// Run:
+//   jit.exe file test_cases/test_loop.toy
+// =============================================================================
+
+var i = 0;
+while (i < 5) {
+    print i;
+    i = i + 1;
+}

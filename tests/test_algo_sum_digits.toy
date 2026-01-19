@@ -1,0 +1,32 @@
+// Sum of digits of a number
+function sum_digits(n) {
+    var sum = 0;
+    while (n > 0) {
+        sum = sum + (n % 10);
+        n = n / 10;
+    }
+    return sum;
+}
+
+print sum_digits(123);      // 6
+print sum_digits(9999);     // 36
+print sum_digits(12345);    // 15
+print sum_digits(100);      // 1
+
+// Count digits
+function count_digits(n) {
+    if (n == 0) {
+        return 1;
+    }
+    var count = 0;
+    while (n > 0) {
+        count = count + 1;
+        n = n / 10;
+    }
+    return count;
+}
+
+print count_digits(0);      // 1
+print count_digits(9);      // 1
+print count_digits(99);     // 2
+print count_digits(12345);  // 5

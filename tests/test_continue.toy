@@ -1,0 +1,11 @@
+// Test continue statement - sum only odd numbers
+var sum = 0;
+var i = 0;
+while (i < 10) {
+    i = i + 1;
+    if (i % 2 == 0) {
+        continue;
+    }
+    sum = sum + i;
+}
+print sum;  // Should print 25 (1+3+5+7+9)

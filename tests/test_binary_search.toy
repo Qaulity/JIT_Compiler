@@ -1,0 +1,31 @@
+// Binary search in sorted array
+
+var arr = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];
+
+function bs(a, n, target) {
+    var left = 0;
+    var right = n - 1;
+    var mid = 0;
+
+    while (left <= right) {
+        mid = (left + right) / 2;
+
+        if (a[mid] == target) {
+            return mid;
+        }
+
+        if (a[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+print bs(arr, 10, 2);
+print bs(arr, 10, 23);
+print bs(arr, 10, 91);
+print bs(arr, 10, 50);
+print bs(arr, 10, 8);

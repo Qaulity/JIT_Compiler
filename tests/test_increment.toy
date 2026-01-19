@@ -1,0 +1,13 @@
+// Test prefix and postfix increment/decrement
+var i = 0;
+++i;
+print i;  // Should print 1
+
+i++;
+print i;  // Should print 2
+
+--i;
+print i;  // Should print 1
+
+i--;
+print i;  // Should print 0

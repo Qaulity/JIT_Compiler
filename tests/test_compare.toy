@@ -1,0 +1,46 @@
+// =============================================================================
+// Test: Comparison Operators in JIT
+// =============================================================================
+// Purpose: Specifically test that all comparison operators (OP_LT, OP_GT,
+//          OP_EQ) work correctly when JIT-compiled. This was a regression
+//          test after OP_EQ was added to the JIT compiler.
+//
+// Expected Output:
+//   100  (lt_count: values 0-99 are less than 100)
+//   99   (gt_count: values 201-299 are greater than 200)
+//   1    (eq_count: only value 150 equals 150)
+//
+// Run with:    jit.exe file test_cases/test_compare.toy --jit
+// Compare to:  jit.exe file test_cases/test_compare.toy
+//
+// Note: If OP_EQ is not implemented in JIT, the JIT will bail out early
+//       and fall back to interpreter, potentially causing incorrect results.
+// =============================================================================
+
+var lt_count = 0;
+var gt_count = 0;
+var eq_count = 0;
+var n = 0;
+
+while (n < 300) {
+    // OP_LT test: should count 100 times (n=0..99)
+    if (n < 100) {
+        lt_count = lt_count + 1;
+    }
+
+    // OP_GT test: should count 99 times (n=201..299)
+    if (n > 200) {
+        gt_count = gt_count + 1;
+    }
+
+    // OP_EQ test: should count exactly 1 time (n=150)
+    if (n == 150) {
+        eq_count = eq_count + 1;
+    }
+
+    n = n + 1;
+}
+
+print lt_count;
+print gt_count;
+print eq_count;

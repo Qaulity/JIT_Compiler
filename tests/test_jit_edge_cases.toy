@@ -1,0 +1,60 @@
+// =============================================================================
+// Test: JIT Edge Cases - Nested Loops and Conditionals
+// =============================================================================
+// Purpose: Test JIT compilation of nested loops and multiple conditional
+//          statements within a single loop. Both inner and outer loops
+//          should trigger JIT compilation.
+//
+// Expected Output:
+//   150   (outer loop count: 150 iterations)
+//   1500  (inner loop count: 150 * 10 = 1500 iterations)
+//   100   (lt_count: n < 100 for n=0..99)
+//   99    (gt_count: n > 200 for n=201..299)
+//   1     (eq_count: n == 150 exactly once)
+//
+// Run with:    jit.exe file test_cases/test_jit_edge_cases.toy --jit
+// Compare to:  jit.exe file test_cases/test_jit_edge_cases.toy
+// =============================================================================
+
+// Test nested loops (both should trigger JIT after 100 iterations)
+// The JIT compiler should compile the entire outer loop body including
+// the inner loop when the outer loop becomes hot.
+var outer_count = 0;
+var inner_count = 0;
+var i = 0;
+while (i < 150) {
+    var j = 0;
+    while (j < 10) {
+        inner_count = inner_count + 1;
+        j = j + 1;
+    }
+    outer_count = outer_count + 1;
+    i = i + 1;
+}
+print outer_count;
+print inner_count;
+
+// Test comparison operators in JIT (OP_LT, OP_GT, OP_EQ)
+// Multiple if statements within a hot loop tests conditional jumps in JIT.
+var lt_count = 0;
+var gt_count = 0;
+var eq_count = 0;
+var n = 0;
+while (n < 300) {
+    // Test less-than comparison
+    if (n < 100) {
+        lt_count = lt_count + 1;
+    }
+    // Test greater-than comparison
+    if (n > 200) {
+        gt_count = gt_count + 1;
+    }
+    // Test equality comparison
+    if (n == 150) {
+        eq_count = eq_count + 1;
+    }
+    n = n + 1;
+}
+print lt_count;
+print gt_count;
+print eq_count;

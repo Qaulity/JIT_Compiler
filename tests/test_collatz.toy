@@ -1,0 +1,23 @@
+// Collatz conjecture: count steps to reach 1
+// If n is even: n = n / 2
+// If n is odd: n = 3n + 1
+
+function collatz_steps(n) {
+    var steps = 0;
+    while (n != 1) {
+        if (n % 2 == 0) {
+            n = n / 2;
+        } else {
+            n = 3 * n + 1;
+        }
+        steps = steps + 1;
+    }
+    return steps;
+}
+
+print collatz_steps(1);     // 0
+print collatz_steps(2);     // 1 (2 -> 1)
+print collatz_steps(3);     // 7 (3->10->5->16->8->4->2->1)
+print collatz_steps(6);     // 8
+print collatz_steps(7);     // 16
+print collatz_steps(27);    // 111 (famous long sequence)

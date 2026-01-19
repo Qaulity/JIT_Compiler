@@ -1,0 +1,19 @@
+// =============================================================================
+// Test: Loop Trace Test
+// =============================================================================
+// Purpose: Minimal loop for tracing/debugging execution flow.
+//          Only 3 iterations - tests basic loop mechanics.
+//          Prints final value of loop counter after loop exits.
+//
+// Expected Output:
+//   3  (i increments 0->1->2->3, then loop exits when i < 3 is false)
+//
+// Run:
+//   jit.exe file test_cases/test_trace.toy
+// =============================================================================
+
+var i = 0;
+while (i < 3) {
+    i = i + 1;
+}
+print i;

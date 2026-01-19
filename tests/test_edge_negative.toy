@@ -1,0 +1,23 @@
+// Test negative numbers and subtraction edge cases
+var a = -5;
+var b = -10;
+var c = a + b;      // -15
+print c;
+
+var d = a - b;      // -5 - (-10) = 5
+print d;
+
+var e = a * b;      // -5 * -10 = 50
+print e;
+
+var f = b / a;      // -10 / -5 = 2
+print f;
+
+// Negative in loops
+var sum = 0;
+var i = -5;
+while (i <= 5) {
+    sum = sum + i;
+    i = i + 1;
+}
+print sum;          // -5+-4+-3+-2+-1+0+1+2+3+4+5 = 0
