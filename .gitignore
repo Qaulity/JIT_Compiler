@@ -7,3 +7,4 @@ Makefile
 SETUP.md
 *.exe
 improvement.txt
+.gitignore
